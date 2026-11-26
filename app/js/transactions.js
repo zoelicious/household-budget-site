@@ -26,7 +26,13 @@ export function keluarPerKategori() {
   return hasil;
 }
 
+function masukanSah(nama, jumlah) {
+  const angka = Math.round(Number(jumlah));
+  return String(nama || "").trim() !== "" && Number.isFinite(angka) && angka > 0;
+}
+
 export function tambahTransaksi(nama, kategori, jumlah, tanggal) {
+  if (!masukanSah(nama, jumlah)) return null;
   const baru = {
     id: idBerikutnya,
     tanggal: tanggal || "2026-11-26",
@@ -41,7 +47,7 @@ export function tambahTransaksi(nama, kategori, jumlah, tanggal) {
 
 export function ubahTransaksi(id, nama, kategori, jumlah, tanggal) {
   const baris = daftar.find((t) => t.id === id);
-  if (!baris) return null;
+  if (!baris || !masukanSah(nama, jumlah)) return null;
   baris.nama = nama.trim();
   baris.kategori = kategori;
   baris.jumlah = Math.round(Number(jumlah));

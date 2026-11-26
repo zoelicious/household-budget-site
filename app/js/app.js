@@ -214,11 +214,19 @@ function pasangTransaksi() {
       return;
     }
     if (sedangUbah) {
-      ubahTransaksi(sedangUbah.id, nama, kategori, jumlah, tanggal);
+      const tersimpan = ubahTransaksi(sedangUbah.id, nama, kategori, jumlah, tanggal);
+      if (!tersimpan) {
+        pesan.textContent = "Nama pengeluaran wajib diisi dan jumlah harus lebih dari Rp 0.";
+        return;
+      }
       pesan.textContent = "Transaksi sudah diubah. Total dan anggaran ikut berubah.";
       sedangUbah = null;
     } else {
-      tambahTransaksi(nama, kategori, jumlah, tanggal);
+      const tersimpan = tambahTransaksi(nama, kategori, jumlah, tanggal);
+      if (!tersimpan) {
+        pesan.textContent = "Nama pengeluaran wajib diisi dan jumlah harus lebih dari Rp 0.";
+        return;
+      }
       pesan.textContent = "Transaksi baru sudah disimpan.";
     }
     gambarHalaman();
